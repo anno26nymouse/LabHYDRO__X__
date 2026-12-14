@@ -15,17 +15,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- PWA Manifest & Icons (logo.jpg) -->
-  <link rel="manifest" href="manifest.json" />
+  <!-- PWA Manifest & Icons -->
   <link rel="manifest" href="./manifest.json" />
-
-<link rel="icon"
-      type="image/png"
-      sizes="192x192"
-      href="./icon192.png" />
-
-<link rel="apple-touch-icon"
-      href="./icon192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon192.png" />
+  <link rel="apple-touch-icon" href="./icon192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
 
   <style>
     :root {
@@ -1051,6 +1045,107 @@
   </style>
 </head>
 <body>
+  <!-- Panel diagnostik PWA sementara: boleh dihapus setelah PWA berhasil dipasang. -->
+  <aside id="pwa-debug-panel" role="status" aria-live="polite" style="
+    position:fixed;top:10px;left:10px;right:10px;z-index:100000;
+    max-width:520px;margin:0 auto;padding:12px 14px;
+    color:#eafff4;background:#14251d;border:1px solid #4b8b6a;
+    border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.25);
+    font:12px/1.5 system-ui,sans-serif;white-space:pre-wrap;
+  ">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px">
+      <strong style="font-size:13px">BioFoliar Lab · PWA Check</strong>
+      <button id="pwa-debug-close" type="button" aria-label="Tutup diagnostik" style="
+        border:0;border-radius:7px;padding:4px 9px;background:#315a43;color:white;font-weight:700
+      ">Tutup</button>
+    </div>
+    <div id="pwa-debug-status">Memulai pemeriksaan...</div>
+  </aside>
+
+  <script>
+  (() => {
+    const panel = document.getElementById('pwa-debug-panel');
+    const output = document.getElementById('pwa-debug-status');
+    const closeButton = document.getElementById('pwa-debug-close');
+
+    if (closeButton && panel) {
+      closeButton.addEventListener('click', () => { panel.style.display = 'none'; });
+    }
+
+    const show = (message) => {
+      if (output) output.textContent = message;
+    };
+
+    if (!('serviceWorker' in navigator)) {
+      show('Service Worker: TIDAK DIDUKUNG browser ini.');
+      return;
+    }
+
+    window.addEventListener('beforeinstallprompt', () => {
+      show((output.textContent || '') + '\\nChrome mengirim beforeinstallprompt: situs memenuhi syarat prompt instalasi.');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      show('Aplikasi berhasil dipasang (appinstalled).');
+    });
+
+    window.addEventListener('load', async () => {
+      show('Halaman termuat. Mendaftarkan Service Worker...');
+      try {
+        const registration = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+
+        const updateStatus = () => {
+          const worker = registration.active || registration.waiting || registration.installing;
+          const state = worker ? worker.state : 'belum tersedia';
+          show(
+            'Pendaftaran Service Worker: BERHASIL\\n' +
+            'Status worker: ' + state + '\\n' +
+            'Scope: ' + registration.scope + '\\n' +
+            'Kontrol halaman: ' + (navigator.serviceWorker.controller ? 'aktif' : 'menunggu reload') +
+            '\\nMemeriksa manifest...'
+          );
+        };
+
+        updateStatus();
+
+        if (registration.installing) {
+          registration.installing.addEventListener('statechange', updateStatus);
+        }
+        registration.addEventListener('updatefound', () => {
+          if (registration.installing) {
+            registration.installing.addEventListener('statechange', updateStatus);
+          }
+        });
+        navigator.serviceWorker.addEventListener('controllerchange', updateStatus);
+
+        const manifestResponse = await fetch('./manifest.json', { cache: 'no-store' });
+        if (!manifestResponse.ok) {
+          show('Service Worker: BERHASIL\\nManifest: GAGAL (' + manifestResponse.status + ')');
+          return;
+        }
+
+        const manifest = await manifestResponse.json();
+        const icons = Array.isArray(manifest.icons) ? manifest.icons : [];
+        const has192 = icons.some(icon => icon.sizes && icon.sizes.split(/\\s+/).includes('192x192'));
+        const has512 = icons.some(icon => icon.sizes && icon.sizes.split(/\\s+/).includes('512x512'));
+
+        show(
+          'Pendaftaran Service Worker: BERHASIL\\n' +
+          'Status worker: ' + ((registration.active || registration.waiting || registration.installing || {}).state || 'belum tersedia') + '\\n' +
+          'Scope: ' + registration.scope + '\\n' +
+          'Manifest: TERBACA\\n' +
+          'Nama: ' + (manifest.name || '(kosong)') + '\\n' +
+          'Ikon 192x192: ' + (has192 ? 'tercantum' : 'TIDAK ADA') + '\\n' +
+          'Ikon 512x512: ' + (has512 ? 'tercantum' : 'TIDAK ADA') + '\\n' +
+          'Catatan: Chrome tetap menentukan sendiri apakah menu instalasi ditampilkan.'
+        );
+      } catch (error) {
+        show('Pendaftaran Service Worker: GAGAL\\n' + (error && error.message ? error.message : String(error)));
+      }
+    });
+  })();
+  </script>
+
 
   <!-- Header -->
   <header class="lab-header">
@@ -1640,45 +1735,10 @@
     });
 
     // ==========================================
-    // 6. SERVICE WORKER & PWA INSTALL POPUP
+    // 6. PWA INSTALL POPUP
+    // Service Worker didaftarkan oleh diagnostik ringan
+    // di awal body agar tetap berjalan meskipun script aplikasi error.
     // ==========================================
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch((err) => {
-          console.warn('SW registration skipped:', err);
-        });
-      });
-    }
-    window.addEventListener('load', async () => {
-  const box = document.createElement('pre');
-  box.style.cssText =
-    'position:fixed;bottom:10px;left:10px;right:10px;' +
-    'z-index:99999;background:#111;color:#0f0;padding:12px;' +
-    'font-size:12px;white-space:pre-wrap;border-radius:8px;';
-  box.textContent = 'Memeriksa Service Worker...';
-  document.body.appendChild(box);
-
-  if (!('serviceWorker' in navigator)) {
-    box.textContent = 'Service Worker tidak didukung browser.';
-    return;
-  }
-
-  try {
-    const reg = await navigator.serviceWorker.getRegistration('./');
-
-    box.textContent = reg
-      ? `Service Worker ditemukan!
-Scope: ${reg.scope}
-Installing: ${reg.installing?.state || '-'}
-Waiting: ${reg.waiting?.state || '-'}
-Active: ${reg.active?.state || '-'}`
-      : 'Service Worker BELUM TERDAFTAR.';
-  } catch (err) {
-    box.textContent = 'ERROR: ' + err.message;
-  }
-});
-    alert('BIOFOLIAR DIAGNOSTIK AKTIF');
-
     let deferredPrompt = null;
     const installPopup = document.getElementById('pwa-install-popup');
     const confirmInstallBtn = document.getElementById('pwa-confirm-btn');
@@ -1728,10 +1788,10 @@ Active: ${reg.active?.state || '-'}`
       }
     }
 
-    confirmInstallBtn.addEventListener('click', triggerInstallPrompt);
-    headerInstallBtn.addEventListener('click', triggerInstallPrompt);
+    if (confirmInstallBtn) confirmInstallBtn.addEventListener('click', triggerInstallPrompt);
+    if (headerInstallBtn) headerInstallBtn.addEventListener('click', triggerInstallPrompt);
 
-    dismissInstallBtn.addEventListener('click', () => {
+    if (dismissInstallBtn) dismissInstallBtn.addEventListener('click', () => {
       hideInstallPopup();
     });
 
