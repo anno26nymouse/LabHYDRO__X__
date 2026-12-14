@@ -1,9 +1,11 @@
-const CACHE_NAME = 'biofoliar-lab-v2';
+const CACHE_NAME = 'biofoliar-lab-v3';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './logo.jpg'
+  './logo.jpg',
+  './icon192.jpg',
+  './icon512.jpg'
 ];
 
 // Install: Simpan aset inti ke cache agar jalan 100% offline
