@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e3a2f" />
+  <meta name="description" content="Panduan & Kalkulator Formulasi Foliar Organik Sistem Akuaponik Rakit Apung" />
+  <title>BioFoliar Lab — Formulasi Pupuk Semprot & Jadwal Akuaponik</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono untuk sentuhan Lab -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- PWA Dynamic Manifest & Custom Icon Placeholder -->
+  <link id="pwa-manifest" rel="manifest" href="" />
+  <link id="pwa-icon" rel="icon" type="image/svg+xml" href="" />
+  <link id="pwa-apple-icon" rel="apple-touch-icon" href="" />
+
+  <style>
+    :root {
+      --bg-canvas: #f4f6f4;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eef3ef;
+      --border-lab: #d4dfd7;
+      --border-strong: #b4c7ba;
+      --text-primary: #18261f;
+      --text-secondary: #495d52;
+      --text-muted: #71857a;
+      --accent-botanical: #1e4d3b;
+      --accent-botanical-hover: #15382b;
+      --accent-emerald: #2e7d5b;
+      --accent-amber: #b4691e;
+      --accent-amber-bg: #fdf6ed;
+      --shadow-sm: 0 2px 8px rgba(24, 38, 31, 0.04);
+      --shadow-md: 0 8px 24px rgba(24, 38, 31, 0.07);
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      background-image: radial-gradient(var(--border-lab) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Header Lab Bar */
+    .lab-header {
+      background: rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid var(--border-lab);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(8px);
+      width: 100%;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: calc(0.85rem + env(safe-area-inset-top, 0px)) 1.25rem 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+      flex: 1 1 240px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-botanical);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      line-height: 1.3;
+      margin-top: 0.1rem;
+    }
+
+    .badge-spec {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--accent-botanical);
+      border: 1px solid var(--border-lab);
+      font-weight: 500;
+      display: inline-block;
+      width: fit-content;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+      overflow-x: hidden;
+    }
+
+    /* Lab Spec Banner */
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .spec-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-lab);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .spec-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .spec-value {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 0.15rem;
+      word-wrap: break-word;
+    }
+
+    /* Navigation Tabs (Tanpa Scroll Horizontal) */
+    .tab-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.4rem;
+      background: var(--bg-surface);
+      padding: 0.35rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-lab);
+      width: 100%;
+    }
+
+    .tab-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 0.68rem 0.75rem;
+      border-radius: 9px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.35;
+      min-height: 42px;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-botanical);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(30, 77, 59, 0.22);
+    }
+
+    /* Section Cards & Collapse */
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 1.25rem;
+      width: 100%;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-lab);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      width: 100%;
+      min-width: 0;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px dashed var(--border-lab);
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .card-header:hover {
+      opacity: 0.92;
+    }
+
+    .card.collapsed .card-header {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom-color: transparent;
+    }
+
+    .card-header-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .collapse-toggle {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border-lab);
+      background: var(--bg-subtle);
+      color: var(--accent-botanical);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.22s ease, background-color 0.15s ease;
+    }
+
+    .collapse-toggle:hover {
+      border-color: var(--accent-botanical);
+    }
+
+    .card.collapsed .collapse-toggle svg {
+      transform: rotate(-90deg);
+    }
+
+    .collapse-toggle svg {
+      transition: transform 0.22s ease;
+    }
+
+    .card-body {
+      display: block;
+    }
+
+    .card.collapsed .card-body {
+      display: none;
+    }
+
+    .card-code {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--accent-emerald);
+      background: var(--bg-subtle);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 0.35rem;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      word-wrap: break-word;
+      line-height: 1.35;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-top: 0.3rem;
+    }
+
+    /* Formula Table / Grid */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .reagent-box {
+      border: 1px solid var(--border-lab);
+      background: #fbfcfb;
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.45rem;
+      min-width: 0;
+    }
+
+    .reagent-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .reagent-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .reagent-dose {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-botanical);
+      background: var(--bg-subtle);
+      padding: 0.18rem 0.5rem;
+      border-radius: 6px;
+      line-height: 1.35;
+    }
+
+    .reagent-note {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .reagent-optional {
+      border-style: dashed;
+      border-color: #d9b88f;
+      background: var(--accent-amber-bg);
+    }
+
+    .reagent-optional .reagent-dose {
+      color: var(--accent-amber);
+      background: rgba(180, 105, 30, 0.12);
+    }
+
+    /* Steps List */
+    .protocol-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      counter-reset: step-counter;
+    }
+
+    .protocol-steps li {
+      counter-increment: step-counter;
+      display: flex;
+      gap: 0.8rem;
+      align-items: flex-start;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      min-width: 0;
+    }
+
+    .protocol-steps li::before {
+      content: "0" counter(step-counter);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--accent-botanical);
+      min-width: 28px;
+      height: 24px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .protocol-steps li > span {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .protocol-steps strong {
+      color: var(--text-primary);
+    }
+
+    /* Interactive Sprayer Calculator */
+    .mixer-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .control-group label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .toggle-pill-group {
+      display: flex;
+      background: var(--bg-subtle);
+      padding: 0.25rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-lab);
+      gap: 0.25rem;
+    }
+
+    .toggle-pill {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 0.55rem 0.65rem;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+      min-height: 40px;
+      line-height: 1.25;
+    }
+
+    .toggle-pill.active {
+      background: var(--bg-surface);
+      color: var(--accent-botanical);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mixer-readout {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      background: #18261f;
+      color: #f4f6f4;
+      padding: 1.15rem;
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+    }
+
+    .readout-cell {
+      text-align: center;
+      padding: 0.35rem;
+      min-width: 0;
+    }
+
+    .readout-cell:not(:last-child) {
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .readout-val {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #6ee7b7;
+      word-wrap: break-word;
+    }
+
+    .readout-lbl {
+      font-size: 0.7rem;
+      color: #a7b8af;
+      margin-top: 0.2rem;
+      text-transform: uppercase;
+    }
+
+    /* Vegetable Schedule Selector & Table (Tanpa Scroll Horizontal Halaman) */
+    .veg-selector {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .veg-chip {
+      border: 1px solid var(--border-lab);
+      background: var(--bg-surface);
+      padding: 0.5rem 0.88rem;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      min-height: 36px;
+    }
+
+    .veg-chip:hover {
+      border-color: var(--accent-botanical);
+      color: var(--text-primary);
+    }
+
+    .veg-chip.active {
+      background: var(--accent-botanical);
+      color: #ffffff;
+      border-color: var(--accent-botanical);
+    }
+
+    .table-wrap {
+      width: 100%;
+      border: 1px solid var(--border-lab);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      text-align: left;
+      table-layout: auto;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      padding: 0.8rem 0.9rem;
+      border-bottom: 1px solid var(--border-lab);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.85rem 0.9rem;
+      border-bottom: 1px solid var(--border-lab);
+      color: var(--text-primary);
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .phase-tag {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--accent-botanical);
+      display: inline-block;
+      width: fit-content;
+    }
+
+    .harvest-tag {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    /* Checklist Harian */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.8rem 0.95rem;
+      border: 1px solid var(--border-lab);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      user-select: none;
+      font-size: 0.89rem;
+      min-height: 46px;
+    }
+
+    .check-item:hover {
+      background: var(--bg-subtle);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 0.15rem;
+      flex-shrink: 0;
+      accent-color: var(--accent-botanical);
+      cursor: pointer;
+    }
+
+    .check-item.done span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost {
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-lab);
+      padding: 0.38rem 0.75rem;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.78rem;
+      cursor: pointer;
+      min-height: 32px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    /* Responsive Mobile Adjustments */
+    @media (max-width: 680px) {
+      .header-inner {
+        padding: calc(0.75rem + env(safe-area-inset-top, 0px)) 0.95rem 0.75rem;
+      }
+
+      .brand-icon {
+        width: 36px;
+        height: 36px;
+      }
+
+      .brand-title {
+        font-size: 0.98rem;
+      }
+
+      .brand-sub {
+        font-size: 0.66rem;
+      }
+
+      .container {
+        padding: 1rem 0.9rem 0;
+        gap: 1rem;
+      }
+
+      .spec-strip {
+        grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+        gap: 0.6rem;
+      }
+
+      .spec-item {
+        padding: 0.72rem 0.8rem;
+      }
+
+      .spec-value {
+        font-size: 0.85rem;
+      }
+
+      .card {
+        padding: 1.05rem 0.95rem;
+        border-radius: 14px;
+      }
+
+      .card-title {
+        font-size: 1rem;
+      }
+
+      .card-desc {
+        font-size: 0.84rem;
+      }
+
+      .tab-nav {
+        grid-template-columns: 1fr;
+        gap: 0.3rem;
+        padding: 0.3rem;
+      }
+
+      .tab-btn {
+        justify-content: flex-start;
+        text-align: left;
+        padding: 0.62rem 0.85rem;
+        font-size: 0.83rem;
+      }
+
+      .card-header {
+        flex-direction: column;
+        gap: 0.65rem;
+        padding-bottom: 0.85rem;
+        margin-bottom: 0.95rem;
+      }
+
+      .card-header-right {
+        width: 100%;
+        justify-content: space-between;
+        padding-top: 0.15rem;
+      }
+
+      .formula-grid {
+        grid-template-columns: 1fr;
+        gap: 0.65rem;
+      }
+
+      .reagent-box {
+        padding: 0.8rem 0.88rem;
+      }
+
+      .protocol-steps li {
+        padding: 0.75rem 0.82rem;
+        gap: 0.65rem;
+        font-size: 0.86rem;
+      }
+
+      .veg-selector {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+        gap: 0.45rem;
+      }
+
+      .veg-chip[data-veg="all"] {
+        grid-column: 1 / -1;
+      }
+
+      .veg-chip {
+        border-radius: 10px;
+        text-align: center;
+        padding: 0.5rem 0.65rem;
+        font-size: 0.79rem;
+      }
+
+      /* Ubah tabel menjadi tampilan kartu vertikal di layar kecil agar 0% scroll kanan */
+      .table-wrap {
+        border: none;
+        border-radius: 0;
+        overflow-x: visible;
+      }
+
+      table, thead, tbody, th, td, tr {
+        display: block;
+        width: 100%;
+        min-width: 0 !important;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+
+      tr {
+        border: 1px solid var(--border-lab);
+        border-radius: var(--radius-md);
+        background: #fbfcfb;
+        padding: 0.72rem 0.85rem;
+      }
+
+      td {
+        border-bottom: 1px dashed var(--border-lab);
+        padding: 0.42rem 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        font-size: 0.84rem;
+      }
+
+      td:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      td::before {
+        content: attr(data-label);
+        font-family: var(--font-mono);
+        font-size: 0.67rem;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        font-weight: 600;
+      }
+    }
+
+    @media (min-width: 681px) and (max-width: 900px) {
+      /* Di lebar tablet/laptop kecil, beri ruang scroll agar tabel 5 kolom tidak terpotong */
+      table {
+        min-width: 620px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .mixer-readout {
+        grid-template-columns: 1fr;
+        gap: 0.45rem;
+        padding: 0.95rem;
+      }
+      .readout-cell:not(:last-child) {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        padding-bottom: 0.55rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="lab-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" id="header-brand-icon">
+          <!-- Default SVG Leaf Flask -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3h6"/>
+            <path d="M10 3v5.5L5.5 17a2 2 0 0 0 1.7 3h9.6a2 2 0 0 0 1.7-3L14 8.5V3"/>
+            <path d="M8.5 14h7"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">BioFoliar Lab</div>
+          <div class="brand-sub">Protokol Akuaponik 36L • Zero Water-Change</div>
+        </div>
+      </div>
+
+      <span class="badge-spec">4 Netpot • Guppy + Hydroton</span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- System Spec Overview -->
+    <section class="spec-strip">
+      <div class="spec-item">
+        <div class="spec-label">Ekosistem Dasar</div>
+        <div class="spec-value">Box 36L • Ikan Guppy</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Biofiltrasi Akar</div>
+        <div class="spec-value">Botol Hydroton (Nitrat)</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Nutrisi Utama Daun</div>
+        <div class="spec-value">100% Foliar Organic Spray</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Mode Perawatan</div>
+        <div class="spec-value">Hobi Santai (2–3 Menit)</div>
+      </div>
+    </section>
+
+    <!-- Tab Navigation -->
+    <nav class="tab-nav" role="tablist">
+      <button class="tab-btn active" data-tab="formulasi" role="tab">
+        1. Formulasi Biang & Segar
+      </button>
+      <button class="tab-btn" data-tab="kalkulator" role="tab">
+        2. Takaran Sprayer Harian
+      </button>
+      <button class="tab-btn" data-tab="jadwal" role="tab">
+        3. Jadwal Semprot Sayuran
+      </button>
+    </nav>
+
+    <!-- TAB 1: FORMULASI -->
+    <section id="tab-formulasi" class="tab-panel active">
+      <!-- Card 1: Botol Biang Utama -->
+      <article class="card" data-collapsible>
+        <div class="card-header" role="button" tabindex="0" aria-expanded="true">
+          <div class="card-header-main">
+            <span class="card-code">BATCH-01 • STABIL ~3–4 MINGGU</span>
+            <h2 class="card-title">Botol Biang Utama (Cukup Buat 1–2x Sampai Panen)</h2>
+            <p class="card-desc">Menggabungkan serabut kelapa, kohe kambing, lidah buaya, dan cangkang telur dalam satu larutan stabil bebas gula/pati agar tidak cepat berlendir.</p>
+          </div>
+          <div class="card-header-right">
+            <span class="badge-spec">Target Volume: ~600 ml</span>
+            <span class="collapse-toggle" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="formula-grid">
+            <div class="reagent-box">
+              <div class="reagent-top">
+                <span class="reagent-name">Air Bersih Endapan</span>
+                <span class="reagent-dose">600 ml</span>
+              </div>
+              <p class="reagent-note">Air sumur atau air PDAM yang sudah diendapkan minimal 24 jam agar bebas klorin.</p>
+            </div>
+
+            <div class="reagent-box">
+              <div class="reagent-top">
+                <span class="reagent-name">Serabut Kelapa</span>
+                <span class="reagent-dose">1 genggam kecil</span>
+              </div>
+              <p class="reagent-note">Cuci/bilas debu kasarnya dulu. Menyumbang <strong>Kalium (K)</strong> penguat batang & jaringan daun.</p>
+            </div>
+
+            <div class="reagent-box">
+              <div class="reagent-top">
+                <span class="reagent-name">Kohe Kambing Matang</span>
+                <span class="reagent-dose">1 sdm penuh</span>
+              </div>
+              <p class="reagent-note">Pilih yang sudah kering/terfermentasi. Menyumbang <strong>Nitrogen (N)</strong> untuk hijau daun.</p>
+            </div>
+
+            <div class="reagent-box">
+              <div class="reagent-top">
+                <span class="reagent-name">Gel Lidah Buaya</span>
+                <span class="reagent-dose">2 sdm</span>
+              </div>
+              <p class="reagent-note">Ambil bagian beningnya saja. Hormon pertumbuhan sel & menjaga kelembapan stomata daun.</p>
+            </div>
+
+            <div class="reagent-box">
+              <div class="reagent-top">
+                <span class="reagent-name">Cangkang Telur Halus</span>
+                <span class="reagent-dose">2 butir</span>
+              </div>
+              <p class="reagent-note">Sangrai/keringkan lalu tumbuk halus. Menyumbang <strong>Kalsium (Ca)</strong> pencegah ujung daun kering (<em>tip burn</em>).</p>
+            </div>
+
+            <div class="reagent-box reagent-optional">
+              <div class="reagent-top">
+                <span class="reagent-name">Stabilizer Asam (Opsional)</span>
+                <span class="reagent-dose">1–2 sdt Cuka / 1 sdm Jeruk Nipis</span>
+              </div>
+              <p class="reagent-note">Membantu melarutkan kalsium cangkang telur sekaligus menghambat jamur selama penyimpanan.</p>
+            </div>
+          </div>
+
+          <ol class="protocol-steps">
+            <li><span><strong>Pencampuran (1x di Akhir Pekan):</strong> Masukkan semua bahan di atas ke dalam wadah bersih, lalu aduk hingga merata.</span></li>
+            <li><span><strong>Maserasi / Peram Teduh (24–48 Jam):</strong> Diamkan di tempat teduh dengan tutup longgar (atau buka tutup sebentar tiap pagi/sore untuk membuang gas).</span></li>
+            <li><span><strong>Filtrasi Ganda:</strong> Saring menggunakan kain kasa atau saringan halus <strong>2 kali</strong> agar serbuk cangkang, serat kelapa, dan butiran kohe tidak menyumbat <em>nozzle</em> sprayer.</span></li>
+            <li><span><strong>Penyimpanan:</strong> Simpan di botol tertutup. Tahan <strong>2–3 minggu</strong> di suhu ruang teduh/sejuk, atau <strong>3–4 minggu</strong> di dalam kulkas (pisah dari makanan).</span></li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- Card 2: Bahan Segar Terpisah -->
+      <article class="card" data-collapsible>
+        <div class="card-header" role="button" tabindex="0" aria-expanded="true">
+          <div class="card-header-main">
+            <span class="card-code">ADDITIVE-02 • PAKAI SEGAR DADAKAN</span>
+            <h2 class="card-title">Bahan Terpisah Tanpa Repot: Air Cucian Beras (Leri)</h2>
+            <p class="card-desc">Sengaja dipisah dari Botol Biang Utama agar biang tidak cepat basi, asam, atau berlendir.</p>
+          </div>
+          <div class="card-header-right">
+            <span class="badge-spec">100–150 ml / Sesi</span>
+            <span class="collapse-toggle" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <ol class="protocol-steps">
+            <li><span><strong>Ambil Bilasan Pertama:</strong> Saat mencuci beras di dapur, sisihkan <strong>100–150 ml</strong> air bilasan pertama untuk langsung dipakai hari itu juga sebagai sumber <strong>Vitamin B1 & asam amino</strong>.</span></li>
+            <li><span><strong>Fleksibel Tanpa Beban:</strong> Jika sedang tidak memasak nasi atau tidak ada air cucian beras, Anda tetap bisa menyemprot memakai <strong>Biang Utama saja</strong>—tanaman tetap mendapat nutrisi lengkap.</span></li>
+          </ol>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 2: KALKULATOR SPRAYER HARIAN -->
+    <section id="tab-kalkulator" class="tab-panel">
+      <article class="card" data-collapsible>
+        <div class="card-header" role="button" tabindex="0" aria-expanded="true">
+          <div class="card-header-main">
+            <span class="card-code">DAILY PROTOCOL • 2–3 MENIT</span>
+            <h2 class="card-title">Racikan Cepat Botol Sprayer (Cukup 2x Seminggu)</h2>
+            <p class="card-desc">Pilih ketersediaan air cucian beras dan ukuran sekali semprot untuk 4 netpot rakit apung Anda.</p>
+          </div>
+          <div class="card-header-right">
+            <span class="collapse-toggle" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="mixer-controls">
+            <div class="control-group">
+              <label>Ketersediaan Air Cucian Beras</label>
+              <div class="toggle-pill-group" id="lari-toggle">
+                <button class="toggle-pill active" data-mode="with-leri">Ada Air Leri Segar</button>
+                <button class="toggle-pill" data-mode="no-leri">Tanpa Air Leri</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label>Volume Larutan Sprayer</label>
+              <div class="toggle-pill-group" id="vol-toggle">
+                <button class="toggle-pill active" data-vol="300">300 ml (Standar)</button>
+                <button class="toggle-pill" data-vol="150">150 ml (Hemat 4 Netpot)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mixer-readout">
+            <div class="readout-cell">
+              <div class="readout-val" id="out-biang">50 ml</div>
+              <div class="readout-lbl">Biang Utama</div>
+            </div>
+            <div class="readout-cell">
+              <div class="readout-val" id="out-leri">100 ml</div>
+              <div class="readout-lbl">Air Cucian Beras</div>
+            </div>
+            <div class="readout-cell">
+              <div class="readout-val" id="out-water">150 ml</div>
+              <div class="readout-lbl">Air Bersih</div>
+            </div>
+          </div>
+
+          <div style="margin-top: 1.25rem;">
+            <ol class="protocol-steps">
+              <li><span><strong>Teknik Pengkabutan (<em>Mist</em>):</strong> Semprotkan kabut tipis merata ke permukaan atas dan bagian bawah daun pada <strong>4 netpot</strong> saat pagi (06.30–08.00) atau sore setelah pulang kerja (16.00–17.30).</span></li>
+              <li><span><strong>Keamanan Air Ikan Guppy:</strong> Hindari menyemprot berlebihan hingga menetes deras ke celah box 36L. Sisa larutan di dalam botol sprayer dapat dipakai maksimal hingga <strong>keesokan harinya</strong>.</span></li>
+            </ol>
+          </div>
+        </div>
+      </article>
+
+      <!-- Checklist Rutinitas Hobi -->
+      <article class="card" data-collapsible>
+        <div class="card-header" role="button" tabindex="0" aria-expanded="true">
+          <div class="card-header-main">
+            <span class="card-code">HOBBY LOG • INTERAKTIF</span>
+            <h2 class="card-title">Checklist Santai Sepulang Kerja</h2>
+            <p class="card-desc">Tersimpan otomatis di browser perangkat Anda.</p>
+          </div>
+          <div class="card-header-right">
+            <button class="btn-ghost" id="reset-checks" type="button">Reset</button>
+            <span class="collapse-toggle" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="checklist" id="daily-checklist">
+            <label class="check-item">
+              <input type="checkbox" data-check="feed" />
+              <span><strong>Harian:</strong> Beri pakan ikan Guppy porsi kecil (habis dalam 1–2 menit tanpa sisa mengendap).</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-check="filter" />
+              <span><strong>Harian:</strong> Pastikan aliran/gelembung aerasi melewati botol biofilter Hydroton.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-check="spray1" />
+              <span><strong>2x Seminggu (Sesi 1):</strong> Semprot kabut tipis pupuk daun pada 4 netpot (pagi atau sore).</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-check="spray2" />
+              <span><strong>2x Seminggu (Sesi 2):</strong> Semprot kabut tipis pupuk daun pada 4 netpot (jeda 3–4 hari dari Sesi 1).</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-check="topup" />
+              <span><strong>Bila Air Menyusut:</strong> Tambah air bersih endapan secukupnya hanya untuk mengganti penguapan (tanpa kuras).</span>
+            </label>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 3: JADWAL PENYEMPROTAN PER SAYURAN -->
+    <section id="tab-jadwal" class="tab-panel">
+      <article class="card" data-collapsible>
+        <div class="card-header" role="button" tabindex="0" aria-expanded="true">
+          <div class="card-header-main">
+            <span class="card-code">CROP SCHEDULE • FOLIAR TIMELINE</span>
+            <h2 class="card-title">Saran Jadwal Penyemprotan Masing-Masing Sayuran</h2>
+            <p class="card-desc">Disesuaikan untuk ritme 2x seminggu (misal <strong>Rabu & Minggu</strong> atau <strong>Selasa & Sabtu</strong>) agar praktis setelah pulang kerja.</p>
+          </div>
+          <div class="card-header-right">
+            <span class="collapse-toggle" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="veg-selector" role="tablist">
+            <button class="veg-chip active" data-veg="all">Semua Sayuran (Ringkasan)</button>
+            <button class="veg-chip" data-veg="kangkung">Kangkung (21–35 Hari)</button>
+            <button class="veg-chip" data-veg="pakcoy">Pakcoy (30–45 Hari)</button>
+            <button class="veg-chip" data-veg="sawi">Sawi / Caisim (30–45 Hari)</button>
+            <button class="veg-chip" data-veg="selada">Selada (35–50 Hari)</button>
+          </div>
+
+          <div id="schedule-container"></div>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <script>
+    // ==========================================
+    // 0. KUSTOMISASI IKON PWA DI DALAM INDEX.HTML
+    // ==========================================
+    // Tempelkan Data URI gambar (misal: "data:image/png;base64,...") atau URL ikon 1:1 di bawah ini.
+    // Jika dibiarkan kosong (""), sistem otomatis menggunakan ikon SVG Lab default.
+    const CUSTOM_PWA_ICON_DATA_URI = "logo.jpg";
+
+    const DEFAULT_SVG_ICON = `data:image/svg+xml;utf8,${encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <rect width="512" height="512" rx="112" fill="#1e4d3b"/>
+        <path d="M210 110h92M230 110v95l-78 148a34 34 0 0 0 30 50h148a34 34 0 0 0 30-50l-78-148v-95" fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M196 305h120" stroke="#6ee7b7" stroke-width="26" stroke-linecap="round"/>
+      </svg>
+    `)}`;
+
+    function initPwaAssets() {
+      const customIcon = CUSTOM_PWA_ICON_DATA_URI.trim();
+      const activeIcon = customIcon || DEFAULT_SVG_ICON;
+
+      document.getElementById('pwa-icon').href = activeIcon;
+      document.getElementById('pwa-apple-icon').href = activeIcon;
+
+      if (customIcon) {
+        document.getElementById('header-brand-icon').innerHTML = `<img src="${customIcon}" alt="Logo BioFoliar Lab" />`;
+      }
+
+      const iconType = activeIcon.startsWith("data:image/svg")
+        ? "image/svg+xml"
+        : activeIcon.startsWith("data:image/jpeg") || activeIcon.endsWith(".jpg") || activeIcon.endsWith(".jpeg")
+          ? "image/jpeg"
+          : "image/png";
+
+      const manifestObj = {
+        name: "BioFoliar Lab — Pupuk Semprot Akuaponik",
+        short_name: "BioFoliar Lab",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#f4f6f4",
+        theme_color: "#1e4d3b",
+        description: "Formulasi Pupuk Semprot Alami & Jadwal Sayuran Akuaponik Rakit Apung",
+        icons: [
+          {
+            src: activeIcon,
+            sizes: "192x192",
+            type: iconType,
+            purpose: "any maskable"
+          },
+          {
+            src: activeIcon,
+            sizes: "512x512",
+            type: iconType,
+            purpose: "any maskable"
+          }
+        ]
+      };
+
+      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+      const manifestUrl = URL.createObjectURL(manifestBlob);
+      document.getElementById('pwa-manifest').setAttribute('href', manifestUrl);
+    }
+
+    initPwaAssets();
+
+    // ==========================================
+    // 1. COLLAPSIBLE CARD LOGIC
+    // ==========================================
+    document.querySelectorAll('.card[data-collapsible]').forEach(card => {
+      const header = card.querySelector('.card-header');
+      if (!header) return;
+
+      const toggleCard = (e) => {
+        if (e.target.closest('button')) return;
+        const isCollapsed = card.classList.toggle('collapsed');
+        header.setAttribute('aria-expanded', String(!isCollapsed));
+      };
+
+      header.addEventListener('click', toggleCard);
+      header.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleCard(e);
+        }
+      });
+    });
+
+    // ==========================================
+    // 2. TAB NAVIGATION LOGIC
+    // ==========================================
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabPanels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        const targetPanel = document.getElementById('tab-' + btn.dataset.tab);
+        targetPanel.classList.add('active');
+
+        targetPanel.querySelectorAll('.card.collapsed').forEach(c => {
+          c.classList.remove('collapsed');
+          const hdr = c.querySelector('.card-header');
+          if (hdr) hdr.setAttribute('aria-expanded', 'true');
+        });
+      });
+    });
+
+    // ==========================================
+    // 3. SPRAYER MIXER CALCULATOR
+    // ==========================================
+    let leriMode = 'with-leri';
+    let targetVol = 300;
+
+    function updateMixer() {
+      const scale = targetVol / 300;
+      const biang = Math.round(50 * scale);
+      const leri = leriMode === 'with-leri' ? Math.round(100 * scale) : 0;
+      const water = targetVol - biang - leri;
+
+      document.getElementById('out-biang').textContent = biang + ' ml';
+      document.getElementById('out-leri').textContent = leri + ' ml';
+      document.getElementById('out-water').textContent = water + ' ml';
+    }
+
+    document.querySelectorAll('#lari-toggle .toggle-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#lari-toggle .toggle-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        leriMode = btn.dataset.mode;
+        updateMixer();
+      });
+    });
+
+    document.querySelectorAll('#vol-toggle .toggle-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#vol-toggle .toggle-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        targetVol = parseInt(btn.dataset.vol, 10);
+        updateMixer();
+      });
+    });
+
+    // ==========================================
+    // 4. SCHEDULE DATA & RENDERER
+    // ==========================================
+    const schedules = {
+      all: {
+        title: "Perbandingan Jadwal & Karakter Penyemprotan (4 Jenis Sayuran)",
+        rows: [
+          {
+            crop: "Kangkung",
+            harvest: "21–35 Hari",
+            start: "Hari ke-7 setelah pindah tanam (saat 2–3 daun sejati muncul)",
+            freq: "2x seminggu (misal Rabu & Minggu)",
+            focus: "Paling responsif terhadap Nitrogen kohe & Vitamin B1 air leri. Hentikan semprot 3 hari sebelum petik."
+          },
+          {
+            crop: "Pakcoy",
+            harvest: "30–45 Hari (Baby: 20–25 Hr)",
+            start: "Hari ke-7 setelah pindah tanam",
+            freq: "2x seminggu (hindari genangan cairan di ketiak pangkal batang)",
+            focus: "Butuh Kalium serabut kelapa & Kalsium cangkang telur agar tangkai daun tebal dan tidak membusuk di pangkal."
+          },
+          {
+            crop: "Sawi / Caisim",
+            harvest: "30–45 Hari",
+            start: "Hari ke-7 setelah pindah tanam",
+            freq: "2x seminggu secara merata di bagian bawah daun",
+            focus: "Kombinasi penuh Biang Utama + Air Leri sangat baik pada minggu ke-2 hingga ke-4 untuk melebarnya helai daun."
+          },
+          {
+            crop: "Selada",
+            harvest: "35–50 Hari",
+            start: "Hari ke-8–10 setelah pindah tanam (kabut sangat halus)",
+            freq: "2x seminggu (1–2x di minggu awal, rutin 2x di minggu ke-3 s/d ke-5)",
+            focus: "Wajib Kalsium cangkang telur agar tepi daun muda tidak kering (tip burn). Hentikan semprot 4 hari sebelum panen."
+          }
+        ]
+      },
+      kangkung: {
+        title: "Timeline Detail: Kangkung (Target Panen 21–35 Hari)",
+        rows: [
+          { phase: "Hari 1–6", action: "Adaptasi akar di netpot apung. Cukup andalkan nitrat kotoran Guppy dari filter Hydroton (belum perlu semprot)." },
+          { phase: "Hari 7–14", action: "Mulai semprot 2x seminggu (kabut tipis). Kombinasi Biang Utama + Air Leri memacu tunas dan batang muda." },
+          { phase: "Hari 15–25", action: "Fase pertumbuhan daun maksimal. Tetap semprot 2x seminggu pagi/sore pada bagian bawah daun." },
+          { phase: "Hari 26–35", action: "Hentikan penyemprotan 3–4 hari sebelum panen. Bilas daun dengan air bersih sebelum dimasak." }
+        ]
+      },
+      pakcoy: {
+        title: "Timeline Detail: Pakcoy (Target Panen 30–45 Hari)",
+        rows: [
+          { phase: "Hari 1–6", action: "Adaptasi bibit di netpot. Pastikan pangkal batang tidak terendam air terlalu dalam." },
+          { phase: "Hari 7–20", action: "Semprot 2x seminggu kabut halus ke helai daun (jangan sampai cairan menggenang di tengah pucuk/ketiak daun)." },
+          { phase: "Hari 21–38", action: "Fase pembentukan krop/sendok daun. Kalsium cangkang telur & Kalium serabut kelapa menjaga daun renyah dan kokoh." },
+          { phase: "Hari 39–45", action: "Stop semprot 3–4 hari sebelum panen, lalu panen utuh atau petik daun luar." }
+        ]
+      },
+      sawi: {
+        title: "Timeline Detail: Sawi Hijau / Caisim (Target Panen 30–45 Hari)",
+        rows: [
+          { phase: "Hari 1–6", action: "Adaptasi akar pada sistem rakit apung 36L." },
+          { phase: "Hari 7–21", action: "Semprot 2x seminggu (Rabu & Minggu). Gunakan campuran Biang Utama + Air Leri bila tersedia." },
+          { phase: "Hari 22–38", action: "Pertumbuhan lebar daun puncak. Pertahankan semprot 2x seminggu pada sore hari sepulang kerja." },
+          { phase: "Hari 39–45", action: "Hentikan semprot 3–4 hari menjelang panen agar daun bersih dan segar saat dipetik." }
+        ]
+      },
+      selada: {
+        title: "Timeline Detail: Selada (Target Panen 35–50 Hari)",
+        rows: [
+          { phase: "Hari 1–8", action: "Adaptasi daun muda selada yang sensitif. Andalkan nitrat air ikan terlebih dahulu." },
+          { phase: "Hari 9–21", action: "Semprot kabut sangat halus 1–2x seminggu. Pastikan sprayer benar-benar menghasilkan embun lembut." },
+          { phase: "Hari 22–42", action: "Semprot rutin 2x seminggu. Kandungan Kalsium pada Biang Utama mencegah pinggiran daun selada mengering." },
+          { phase: "Hari 43–50", action: "Hentikan semprot minimal 4 hari sebelum panen (karena selada sering dikonsumsi mentah/lalapan). Cuci bersih dengan air mengalir." }
+        ]
+      }
+    };
+
+    function renderSchedule(key) {
+      const container = document.getElementById('schedule-container');
+      const data = schedules[key];
+
+      if (key === 'all') {
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sayuran</th>
+                  <th>Estimasi Panen</th>
+                  <th>Mulai Semprot</th>
+                  <th>Frekuensi</th>
+                  <th>Catatan Khusus Lab</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${data.rows.map(r => `
+                  <tr>
+                    <td data-label="Sayuran"><strong>${r.crop}</strong></td>
+                    <td data-label="Estimasi Panen"><span class="phase-tag harvest-tag">${r.harvest}</span></td>
+                    <td data-label="Mulai Semprot">${r.start}</td>
+                    <td data-label="Frekuensi">${r.freq}</td>
+                    <td data-label="Catatan Khusus Lab">${r.focus}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div style="margin-bottom: 0.75rem; font-weight: 700; font-size: 0.95rem; color: var(--accent-botanical);">${data.title}</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 140px;">Fase Tanam</th>
+                  <th>Protokol Penyemprotan & Perawatan</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${data.rows.map(r => `
+                  <tr>
+                    <td data-label="Fase Tanam"><span class="phase-tag">${r.phase}</span></td>
+                    <td data-label="Protokol">${r.action}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+    }
+
+    document.querySelectorAll('.veg-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.veg-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        renderSchedule(chip.dataset.veg);
+      });
+    });
+
+    renderSchedule('all');
+
+    // ==========================================
+    // 5. INTERACTIVE CHECKLIST (LOCALSTORAGE)
+    // ==========================================
+    const checkInputs = document.querySelectorAll('#daily-checklist input[type="checkbox"]');
+    const savedChecks = JSON.parse(localStorage.getItem('biofoliar_checks') || '{}');
+
+    checkInputs.forEach(input => {
+      const key = input.dataset.check;
+      if (savedChecks[key]) {
+        input.checked = true;
+        input.closest('.check-item').classList.add('done');
+      }
+
+      input.addEventListener('change', () => {
+        savedChecks[key] = input.checked;
+        localStorage.setItem('biofoliar_checks', JSON.stringify(savedChecks));
+        input.closest('.check-item').classList.toggle('done', input.checked);
+      });
+    });
+
+    document.getElementById('reset-checks').addEventListener('click', (e) => {
+      e.stopPropagation();
+      checkInputs.forEach(input => {
+        input.checked = false;
+        input.closest('.check-item').classList.remove('done');
+      });
+      localStorage.removeItem('biofoliar_checks');
+    });
+
+    // ==========================================
+    // 6. INLINE SERVICE WORKER REGISTRATION (OFFLINE READY)
+    // ==========================================
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      const swCode = `
+        const CACHE_NAME = 'biofoliar-lab-v1';
+        self.addEventListener('install', (e) => self.skipWaiting());
+        self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
+        self.addEventListener('fetch', (e) => {
+          e.respondWith(
+            caches.match(e.request).then((cached) => {
+              return cached || fetch(e.request).then((resp) => {
+                const clone = resp.clone();
+                caches.open(CACHE_NAME).then((cache) => cache.put(e.request, clone));
+                return resp;
+              }).catch(() => cached);
+            })
+          );
+        });
+      `;
+      const swBlob = new Blob([swCode], { type: 'application/javascript' });
+      const swUrl = URL.createObjectURL(swBlob);
+      navigator.serviceWorker.register(swUrl).catch(() => {});
+    }
+  </script>
+</body>
+</html>
