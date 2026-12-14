@@ -1,4 +1,4 @@
-const CACHE_NAME = 'biofoliar-lab-v3';
+const CACHE_NAME = 'biofoliar-lab-v4';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
