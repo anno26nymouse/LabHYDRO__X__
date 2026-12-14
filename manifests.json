@@ -1,0 +1,25 @@
+{
+  "name": "BioFoliar Lab — Pupuk Semprot Akuaponik",
+  "short_name": "BioFoliar Lab",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6f4",
+  "theme_color": "#1e4d3b",
+  "description": "Panduan & Kalkulator Formulasi Foliar Organik Sistem Akuaponik Rakit Apung",
+  "icons": [
+    {
+      "src": "logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

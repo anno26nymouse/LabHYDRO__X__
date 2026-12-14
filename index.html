@@ -3,19 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#1e3a2f" />
+  <meta name="theme-color" content="#1e4d3b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="BioFoliar Lab" />
   <meta name="description" content="Panduan & Kalkulator Formulasi Foliar Organik Sistem Akuaponik Rakit Apung" />
   <title>BioFoliar Lab — Formulasi Pupuk Semprot & Jadwal Akuaponik</title>
 
-  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono untuk sentuhan Lab -->
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- PWA Dynamic Manifest & Custom Icon Placeholder -->
-  <link id="pwa-manifest" rel="manifest" href="" />
-  <link id="pwa-icon" rel="icon" type="image/svg+xml" href="" />
-  <link id="pwa-apple-icon" rel="apple-touch-icon" href="" />
+  <!-- PWA Manifest & Icons (logo.jpg) -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="apple-touch-icon" href="logo.jpg" />
 
   <style>
     :root {
@@ -34,6 +37,7 @@
       --accent-amber-bg: #fdf6ed;
       --shadow-sm: 0 2px 8px rgba(24, 38, 31, 0.04);
       --shadow-md: 0 8px 24px rgba(24, 38, 31, 0.07);
+      --shadow-lg: 0 14px 36px rgba(24, 38, 31, 0.18);
       --radius-md: 12px;
       --radius-lg: 16px;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -59,7 +63,7 @@
       color: var(--text-primary);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
     }
 
     /* Header Lab Bar */
@@ -89,7 +93,7 @@
       align-items: center;
       gap: 0.75rem;
       min-width: 0;
-      flex: 1 1 240px;
+      flex: 1 1 220px;
     }
 
     .brand-icon {
@@ -130,6 +134,13 @@
       margin-top: 0.1rem;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
     .badge-spec {
       font-family: var(--font-mono);
       font-size: 0.72rem;
@@ -141,6 +152,32 @@
       font-weight: 500;
       display: inline-block;
       width: fit-content;
+    }
+
+    .btn-header-install {
+      display: none;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--accent-botanical);
+      color: #ffffff;
+      border: none;
+      padding: 0.36rem 0.78rem;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(30, 77, 59, 0.25);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-header-install:hover {
+      background: var(--accent-botanical-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-header-install.visible {
+      display: inline-flex;
     }
 
     /* Main Container */
@@ -187,7 +224,7 @@
       word-wrap: break-word;
     }
 
-    /* Navigation Tabs (Tanpa Scroll Horizontal) */
+    /* Navigation Tabs */
     .tab-nav {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -542,7 +579,7 @@
       text-transform: uppercase;
     }
 
-    /* Vegetable Schedule Selector & Table (Tanpa Scroll Horizontal Halaman) */
+    /* Vegetable Schedule Selector & Table */
     .veg-selector {
       display: flex;
       gap: 0.45rem;
@@ -690,6 +727,141 @@
       color: var(--text-primary);
     }
 
+    /* ==========================================
+       PWA INSTALL POPUP MODAL / BANNER
+       ========================================== */
+    .pwa-install-popup {
+      position: fixed;
+      left: 50%;
+      bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 140%);
+      width: calc(100% - 1.75rem);
+      max-width: 460px;
+      background: #18261f;
+      color: #f4f6f4;
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      border-radius: 16px;
+      padding: 1rem 1.1rem;
+      box-shadow: var(--shadow-lg);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .pwa-install-popup.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .pwa-popup-top {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .pwa-popup-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--accent-botanical);
+    }
+
+    .pwa-popup-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pwa-popup-badge {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #6ee7b7;
+      margin-bottom: 0.15rem;
+    }
+
+    .pwa-popup-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .pwa-popup-desc {
+      font-size: 0.78rem;
+      color: #c2d1c9;
+      margin-top: 0.2rem;
+      line-height: 1.4;
+    }
+
+    .pwa-popup-ios-hint {
+      display: none;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.78rem;
+      color: #e2ece7;
+      line-height: 1.45;
+    }
+
+    .pwa-popup-ios-hint.visible {
+      display: block;
+    }
+
+    .pwa-popup-actions {
+      display: flex;
+      gap: 0.55rem;
+      justify-content: flex-end;
+    }
+
+    .btn-pwa-dismiss {
+      background: rgba(255, 255, 255, 0.1);
+      color: #d4dfd7;
+      border: none;
+      padding: 0.55rem 0.9rem;
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-pwa-dismiss:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-pwa-confirm {
+      flex: 1;
+      background: #2e7d5b;
+      color: #ffffff;
+      border: none;
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      box-shadow: 0 4px 12px rgba(46, 125, 91, 0.35);
+      transition: background 0.15s ease;
+    }
+
+    .btn-pwa-confirm:hover {
+      background: #36926b;
+    }
+
     /* Responsive Mobile Adjustments */
     @media (max-width: 680px) {
       .header-inner {
@@ -798,7 +970,6 @@
         font-size: 0.79rem;
       }
 
-      /* Ubah tabel menjadi tampilan kartu vertikal di layar kecil agar 0% scroll kanan */
       .table-wrap {
         border: none;
         border-radius: 0;
@@ -853,7 +1024,6 @@
     }
 
     @media (min-width: 681px) and (max-width: 900px) {
-      /* Di lebar tablet/laptop kecil, beri ruang scroll agar tabel 5 kolom tidak terpotong */
       table {
         min-width: 620px;
       }
@@ -880,12 +1050,7 @@
     <div class="header-inner">
       <div class="brand">
         <div class="brand-icon" id="header-brand-icon">
-          <!-- Default SVG Leaf Flask -->
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 3h6"/>
-            <path d="M10 3v5.5L5.5 17a2 2 0 0 0 1.7 3h9.6a2 2 0 0 0 1.7-3L14 8.5V3"/>
-            <path d="M8.5 14h7"/>
-          </svg>
+          <img src="logo.jpg" alt="Logo BioFoliar Lab" onerror="this.style.display='none'; this.parentElement.innerHTML='<svg width=\'22\' height=\'22\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\'><path d=\'M9 3h6\'/><path d=\'M10 3v5.5L5.5 17a2 2 0 0 0 1.7 3h9.6a2 2 0 0 0 1.7-3L14 8.5V3\'/><path d=\'M8.5 14h7\'/></svg>';" />
         </div>
         <div>
           <div class="brand-title">BioFoliar Lab</div>
@@ -893,7 +1058,17 @@
         </div>
       </div>
 
-      <span class="badge-spec">4 Netpot • Guppy + Hydroton</span>
+      <div class="header-actions">
+        <button id="header-install-btn" class="btn-header-install" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Install App
+        </button>
+        <span class="badge-spec">4 Netpot • Guppy + Hydroton</span>
+      </div>
     </div>
   </header>
 
@@ -1179,70 +1354,35 @@
 
   </main>
 
+  <!-- PWA INSTALL POPUP -->
+  <aside id="pwa-install-popup" class="pwa-install-popup" role="dialog" aria-labelledby="pwa-popup-title" aria-live="polite">
+    <div class="pwa-popup-top">
+      <img src="logo.jpg" alt="Logo BioFoliar Lab" class="pwa-popup-logo" />
+      <div class="pwa-popup-info">
+        <div class="pwa-popup-badge">Aplikasi Web Siap Install</div>
+        <div class="pwa-popup-title" id="pwa-popup-title">Install BioFoliar Lab</div>
+        <div class="pwa-popup-desc">Akses kalkulator takaran sprayer & jadwal semprot langsung dari layar utama, 100% bisa offline.</div>
+      </div>
+    </div>
+
+    <div id="pwa-ios-hint" class="pwa-popup-ios-hint">
+      Untuk iPhone/iPad: ketuk tombol <strong>Bagikan (Share)</strong> di Safari lalu pilih <strong>"Tambah ke Layar Utama" (Add to Home Screen)</strong>.
+    </div>
+
+    <div class="pwa-popup-actions">
+      <button type="button" id="pwa-dismiss-btn" class="btn-pwa-dismiss">Nanti</button>
+      <button type="button" id="pwa-confirm-btn" class="btn-pwa-confirm">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Install Sekarang
+      </button>
+    </div>
+  </aside>
+
   <script>
-    // ==========================================
-    // 0. KUSTOMISASI IKON PWA DI DALAM INDEX.HTML
-    // ==========================================
-    // Tempelkan Data URI gambar (misal: "data:image/png;base64,...") atau URL ikon 1:1 di bawah ini.
-    // Jika dibiarkan kosong (""), sistem otomatis menggunakan ikon SVG Lab default.
-    const CUSTOM_PWA_ICON_DATA_URI = "logo.jpg";
-
-    const DEFAULT_SVG_ICON = `data:image/svg+xml;utf8,${encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-        <rect width="512" height="512" rx="112" fill="#1e4d3b"/>
-        <path d="M210 110h92M230 110v95l-78 148a34 34 0 0 0 30 50h148a34 34 0 0 0 30-50l-78-148v-95" fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M196 305h120" stroke="#6ee7b7" stroke-width="26" stroke-linecap="round"/>
-      </svg>
-    `)}`;
-
-    function initPwaAssets() {
-      const customIcon = CUSTOM_PWA_ICON_DATA_URI.trim();
-      const activeIcon = customIcon || DEFAULT_SVG_ICON;
-
-      document.getElementById('pwa-icon').href = activeIcon;
-      document.getElementById('pwa-apple-icon').href = activeIcon;
-
-      if (customIcon) {
-        document.getElementById('header-brand-icon').innerHTML = `<img src="${customIcon}" alt="Logo BioFoliar Lab" />`;
-      }
-
-      const iconType = activeIcon.startsWith("data:image/svg")
-        ? "image/svg+xml"
-        : activeIcon.startsWith("data:image/jpeg") || activeIcon.endsWith(".jpg") || activeIcon.endsWith(".jpeg")
-          ? "image/jpeg"
-          : "image/png";
-
-      const manifestObj = {
-        name: "BioFoliar Lab — Pupuk Semprot Akuaponik",
-        short_name: "BioFoliar Lab",
-        start_url: ".",
-        display: "standalone",
-        background_color: "#f4f6f4",
-        theme_color: "#1e4d3b",
-        description: "Formulasi Pupuk Semprot Alami & Jadwal Sayuran Akuaponik Rakit Apung",
-        icons: [
-          {
-            src: activeIcon,
-            sizes: "192x192",
-            type: iconType,
-            purpose: "any maskable"
-          },
-          {
-            src: activeIcon,
-            sizes: "512x512",
-            type: iconType,
-            purpose: "any maskable"
-          }
-        ]
-      };
-
-      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-      const manifestUrl = URL.createObjectURL(manifestBlob);
-      document.getElementById('pwa-manifest').setAttribute('href', manifestUrl);
-    }
-
-    initPwaAssets();
-
     // ==========================================
     // 1. COLLAPSIBLE CARD LOGIC
     // ==========================================
@@ -1493,28 +1633,88 @@
     });
 
     // ==========================================
-    // 6. INLINE SERVICE WORKER REGISTRATION (OFFLINE READY)
+    // 6. SERVICE WORKER & PWA INSTALL POPUP
     // ==========================================
-    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-      const swCode = `
-        const CACHE_NAME = 'biofoliar-lab-v1';
-        self.addEventListener('install', (e) => self.skipWaiting());
-        self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
-        self.addEventListener('fetch', (e) => {
-          e.respondWith(
-            caches.match(e.request).then((cached) => {
-              return cached || fetch(e.request).then((resp) => {
-                const clone = resp.clone();
-                caches.open(CACHE_NAME).then((cache) => cache.put(e.request, clone));
-                return resp;
-              }).catch(() => cached);
-            })
-          );
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.warn('SW registration skipped:', err);
         });
-      `;
-      const swBlob = new Blob([swCode], { type: 'application/javascript' });
-      const swUrl = URL.createObjectURL(swBlob);
-      navigator.serviceWorker.register(swUrl).catch(() => {});
+      });
+    }
+
+    let deferredPrompt = null;
+    const installPopup = document.getElementById('pwa-install-popup');
+    const confirmInstallBtn = document.getElementById('pwa-confirm-btn');
+    const dismissInstallBtn = document.getElementById('pwa-dismiss-btn');
+    const headerInstallBtn = document.getElementById('header-install-btn');
+    const iosHintBox = document.getElementById('pwa-ios-hint');
+
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+
+    function showInstallPopup() {
+      if (isStandalone) return;
+      installPopup.classList.add('show');
+    }
+
+    function hideInstallPopup() {
+      installPopup.classList.remove('show');
+    }
+
+    // Tangkap event install browser (Chrome / Edge / Android / Samsung Internet)
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      headerInstallBtn.classList.add('visible');
+
+      // Munculkan popup otomatis setelah jeda singkat 1.2 detik
+      setTimeout(() => {
+        showInstallPopup();
+      }, 1200);
+    });
+
+    // Handler klik tombol Install (baik dari popup maupun header)
+    async function triggerInstallPrompt() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          hideInstallPopup();
+          headerInstallBtn.classList.remove('visible');
+        }
+        deferredPrompt = null;
+      } else if (isIos) {
+        iosHintBox.classList.add('visible');
+        confirmInstallBtn.style.display = 'none';
+        dismissInstallBtn.textContent = 'Mengerti';
+        showInstallPopup();
+      }
+    }
+
+    confirmInstallBtn.addEventListener('click', triggerInstallPrompt);
+    headerInstallBtn.addEventListener('click', triggerInstallPrompt);
+
+    dismissInstallBtn.addEventListener('click', () => {
+      hideInstallPopup();
+    });
+
+    // Sembunyikan semua tombol install setelah aplikasi berhasil terpasang
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      hideInstallPopup();
+      headerInstallBtn.classList.remove('visible');
+    });
+
+    // Tampilkan panduan popup khusus iOS Safari jika belum di-install
+    if (isIos && !isStandalone) {
+      setTimeout(() => {
+        iosHintBox.classList.add('visible');
+        confirmInstallBtn.style.display = 'none';
+        dismissInstallBtn.textContent = 'Tutup';
+        headerInstallBtn.classList.add('visible');
+        showInstallPopup();
+      }, 1800);
     }
   </script>
 </body>
