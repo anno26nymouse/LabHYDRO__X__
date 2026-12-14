@@ -4,8 +4,8 @@ const PRECACHE_ASSETS = [
   './index.html',
   './manifest.json',
   './logo.jpg',
-  './icon192.jpg',
-  './icon512.jpg'
+  './icon192.png',
+  './icon512.png'
 ];
 
 // Install: Simpan aset inti ke cache agar jalan 100% offline

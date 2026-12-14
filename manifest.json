@@ -10,15 +10,15 @@
   "description": "Panduan & Kalkulator Formulasi Foliar Organik Sistem Akuaponik Rakit Apung",
   "icons": [
     {
-      "src": "icon192.jpg",
+      "src": "icon192.png",
       "sizes": "192x192",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any"
     },
     {
       "src": "icon512.jpg",
       "sizes": "512x512",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
