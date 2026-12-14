@@ -1649,6 +1649,34 @@
         });
       });
     }
+    window.addEventListener('load', async () => {
+  const box = document.createElement('pre');
+  box.style.cssText =
+    'position:fixed;bottom:10px;left:10px;right:10px;' +
+    'z-index:99999;background:#111;color:#0f0;padding:12px;' +
+    'font-size:12px;white-space:pre-wrap;border-radius:8px;';
+  box.textContent = 'Memeriksa Service Worker...';
+  document.body.appendChild(box);
+
+  if (!('serviceWorker' in navigator)) {
+    box.textContent = 'Service Worker tidak didukung browser.';
+    return;
+  }
+
+  try {
+    const reg = await navigator.serviceWorker.getRegistration('./');
+
+    box.textContent = reg
+      ? `Service Worker ditemukan!
+Scope: ${reg.scope}
+Installing: ${reg.installing?.state || '-'}
+Waiting: ${reg.waiting?.state || '-'}
+Active: ${reg.active?.state || '-'}`
+      : 'Service Worker BELUM TERDAFTAR.';
+  } catch (err) {
+    box.textContent = 'ERROR: ' + err.message;
+  }
+});
 
     let deferredPrompt = null;
     const installPopup = document.getElementById('pwa-install-popup');
